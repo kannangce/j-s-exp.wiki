@@ -1,0 +1,8 @@
+## Q: Why do I have to learn a new syntax(s-expression) to write expressions in this library?
+
+The below are some of the advantages of using s-expression syntax,
+
+. One of the use case of the library is to work with libraries in other language that is capable of evaluating the the expression. S-expression is one of easiest syntax that can be implemented in any language.
+. The expression language can be parsed using any json parser and fed into the evaluator for evaluation, hence we skip solving the problem of parsing.
+. Further s-expression is not something new, if you're comfortable with languages like LISP, you will be comfortable with that. Even if not, the syntax is same as what you might be using for your CLI, it is just that, you are enclosing each of your `command` in a list and if needed, in a nested form.
+
