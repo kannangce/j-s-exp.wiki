@@ -3,6 +3,48 @@
 The below are some of the advantages of using s-expression syntax,
 
 . One of the use case of the library is to work with libraries in other language that is capable of evaluating the the expression. S-expression is one of easiest syntax that can be implemented in any language.
-. The expression language can be parsed using any json parser and fed into the evaluator for evaluation, hence we skip solving the problem of parsing.
+. The expression language can be parsed using any JSON parser and fed into the evaluator for evaluation, hence we skip solving the problem of parsing.
 . Further s-expression is not something new, if you're comfortable with languages like LISP, you will be comfortable with that. Even if not, the syntax is same as what you might be using for your CLI, it is just that, you are enclosing each of your `command` in a list and if needed, in a nested form.
 
+## Q: I don't get the point of `macro`. How is it different from a `function`?
+
+When you have an operator in which all the parameters to the function need to be evaluated before passing it to the operator, you use define your operator as a function.
+
+If the parameters are passed as is to the operator, and if the operator decides which one has to be evaluated, then you have to define your operator as a macro.
+
+I'm trying to explain this with the expressions written in a JSON format.
+
+Assume that you have operator `+` accepts number, add and return values.
+
+```
+["+",1,["+",2,3]]
+```
+
+This will be evaluated to,
+
+```
+["+",1,5]
+```
+
+Then to,
+
+```
+6
+```
+
+As you see, the inner expession `["+",2,3]` gets evaluated first and the parameter will be result will be passed to outer `+`.
+
+Whereas consider the other case, in which you calculate the length of string, if the string is not null other wise it returns 0. Assume that, 
+
+. You have defined an operator `if-else`, where the firt parameter is the condition, the second parameter is true condition and the third parameter is the false condition.
+. You have an opertor `str-len` which calls `.toString().length()` on the first parameter.
+. You have an operator `null?` which returns true when the parameter is null.
+
+Your expression might look like
+
+```
+["if-else",["null?",null],0,["str-len", null]]
+```
+In the above case, you might not want the `["str-len", null]` to be evaluated, as that would throw NPE, instead you would need "if-else" to decide what needs to be evaluated. Hence we have macros, which says the evaluator not to evaluate it's parameters and it takes the responsibility of returning an `s-expression`, which can safely be evaluated by the evaluator.
+
+As a thumb-rule, use functions for every operator you need, until you stumble upon an operator which doesn't needs the evaluator to does the evaluation of the parameter before-hand.
