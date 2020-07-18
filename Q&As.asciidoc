@@ -8,9 +8,11 @@ The below are some of the advantages of using s-expression syntax,
 
 ## Q: I don't get the point of `macro`. How is it different from a `function`?
 
-When you have an operator in which all the parameters to the function need to be evaluated before passing it to the operator, you use define your operator as a function.
+Consider both `macro` and `function` as operators.
 
-If the parameters are passed as is to the operator, and if the operator decides which one has to be evaluated, then you have to define your operator as a macro.
+When you need the evaluator to evaluate the parameters before passing it the operator, you will define your operator as a function.
+
+When you need the evaluator to pass the parameters as is to the operator, and let the operator decides which one has to be evaluated, then you have to define your operator as a macro.
 
 I'm trying to explain this with the expressions written in a JSON format.
 
@@ -47,6 +49,5 @@ Your expression might look like
 ```
 
 In the above case, you might not want the `["str-len", null]` to be evaluated, as that would throw NPE, instead you would need "if-else" to decide what needs to be evaluated. Hence we have macros, which says the evaluator not to evaluate it's parameters and it takes the responsibility of returning an `s-expression`, which can safely be evaluated by the evaluator.
-
 
 As a thumb-rule, use functions for every operator you need, until you stumble upon an operator which doesn't needs the evaluator to does the evaluation of the parameter before-hand.
