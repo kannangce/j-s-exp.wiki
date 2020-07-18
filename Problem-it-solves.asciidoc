@@ -1,6 +1,6 @@
 ## Problem it solves:
 
-- When you need to gain some amount of programmability in your data or config. This can be considered as an equivalent of https://docs.spring.io/spring/docs/4.0.x/spring-framework-reference/html/expressions.html[SpEl].
+- When you need to gain some amount of programmability in your data or config. This can be considered as an equivalent of https://docs.spring.io/spring/docs/4.0.x/spring-framework-reference/html/expressions.html[SpEL].
 
 - Having said this is equivaleny of SpEL, you might think what good does this library provide in addition to what the SpEL. If you just need programmability within a Java server and if you use Spring, SpEL should be sufficient. For a normal Java application, you can consider using j-s-exp.
 
