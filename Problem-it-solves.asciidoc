@@ -6,4 +6,4 @@
 
 - If you need expressions that need to be shared and evaluated across different languages, you can consider using this. As there are https://github.com/ysmood/nisp#implementaions[other] equivalent libraries.
 
-- Along with the programmability, if you have to define the sandbox, that restricts the set of operations that can be allowed for the expression that the evaluator can support.
+- Along with the programmability, if you have to define a sandbox, that restricts the set of operations that can be allowed for the expression that the evaluator can support.
