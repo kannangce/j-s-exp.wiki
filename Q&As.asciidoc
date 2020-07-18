@@ -45,6 +45,8 @@ Your expression might look like
 ```
 ["if-else",["null?",null],0,["str-len", null]]
 ```
+
 In the above case, you might not want the `["str-len", null]` to be evaluated, as that would throw NPE, instead you would need "if-else" to decide what needs to be evaluated. Hence we have macros, which says the evaluator not to evaluate it's parameters and it takes the responsibility of returning an `s-expression`, which can safely be evaluated by the evaluator.
+
 
 As a thumb-rule, use functions for every operator you need, until you stumble upon an operator which doesn't needs the evaluator to does the evaluation of the parameter before-hand.
