@@ -1,0 +1,9 @@
+## Problem it solves:
+
+- When you need to gain some amount of programmability in your data or config. This can be considered as an equivalent of https://docs.spring.io/spring/docs/4.0.x/spring-framework-reference/html/expressions.html[SpEl].
+
+- Having said this is equivaleny of SpEL, you might think what good does this library provide in addition to what the SpEL. If you just need programmability within a Java server and if you use Spring, SpEL should be sufficient. For a normal Java application, you can consider using j-s-exp.
+
+- If you need expressions that need to be shared and evaluated across different languages, you can consider using this. As there are https://github.com/ysmood/nisp#implementaions[other] equivalent libraries.
+
+- Along with the programmability, if you have to define the sandbox, that restricts the set of operations that can be allowed for the expression that the evaluator can support.
