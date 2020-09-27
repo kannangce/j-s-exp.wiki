@@ -2,7 +2,7 @@
 
 ### Import:
 
-<Instructions to import j-s-exp>
+Based on the build tool you use, import the latest version from https://mvnrepository.com/artifact/in.kannangce/j-s-exp[maven].
 
 ### Defining sandbox:
 
